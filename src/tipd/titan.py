@@ -42,7 +42,7 @@ VBUS_LSB_MV = 25 * (77 + 45) / 45 * 1.311
 SOP_NAMES = ["SOP", "SOP'", "SOP''", "SOP'-Debug", "SOP''-Debug"]
 
 TYPEC_EVENTS = [
-    "Detach (or PR_Swap/FR_Swap)",
+    "Detach",
     "Attach on CC1",
     "Attach on CC2",
     "Audio accessory attached",

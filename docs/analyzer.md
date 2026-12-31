@@ -24,7 +24,8 @@ is right.
   each record in two transfers and polls without pause; reading 256 bytes at a time moves about 40 KiB/s.
 - **Never request more than 300 bytes.** The reply is cut to 300, but the firmware copies as much as was asked for. A
   1024 byte request overwrote the RAM behind the buffer, including the identity and mode registers, with capture data.
-  `Analyzer.read_fifo()` refuses such requests. `tipd info` shows the damage as an invalid mode.
+  `Analyzer.read_fifo()` refuses such requests. `tipd info` shows the damage as an invalid mode; reconnecting the
+  analyzer clears it.
 - It holds 10240 bytes, about 6 seconds of measurements. When full, the device **drops new records** and keeps the old
   ones, and the last record may be cut short. Nothing in the stream says so. `tipd` watches the fill level and reports
   an overflow; in recordings, a gap in the measurements shows it.
@@ -43,7 +44,7 @@ A 16 byte little-endian header, then the payload:
 | 14 | 2 | type, low byte only |
 
 The time is the **start** of a message (measured: a GoodCRC starts 140 µs after message start plus duration). The clock
-of the development unit runs 0.8 % slow, both against the host and against the kernel log of a device under test.
+of the development unit runs 0.8 to 0.9 % slow, both against the host and against the kernel log of a device under test.
 
 | Type | Payload |
 |---|---|
@@ -81,8 +82,14 @@ the CC lines or rewrite flash, so `tipd` implements none of them.
 
 ## Checked against a second observer
 
-`tests/data/hp-g5-vconn-swap.pda` and `hp-g5-dp-attention.pda` were recorded between a Linux handheld and an HP USB-C
-Dock G5. For the VCONN swaps, headers, directions and order match the handheld's kernel (TCPM) log exactly.
+The captures in `tests/data/` were recorded between a Linux handheld and an HP USB-C Dock G5, and compared with the
+handheld's kernel (TCPM) log.
 
-Not yet exercised on hardware, only with simulated and hand-made data: a complete attach with cable discovery, PPS, EPR,
-hard resets, Thunderbolt and USB4 entry, and chunked messages.
+- **Attach** (`hp-g5-attach.pda`): unplug, replug, first contract, DisplayPort entry, power role swap, VCONN swap, cable
+  identity and final contract. In the full recording all 143 messages the kernel logged are on the wire with the same
+  header, direction and order, and nothing was missed. Every VDM header the kernel logged (109) is identical. The wire
+  shows four more messages, between dock and cable, which the handheld cannot see.
+- **VCONN swaps** (`hp-g5-vconn-swap.pda`) and **DisplayPort Attention** (`hp-g5-dp-attention.pda`): identical as well.
+
+Not yet exercised on hardware, only with simulated and hand-made data: PPS, EPR, hard resets, Thunderbolt and USB4 entry,
+and chunked messages.

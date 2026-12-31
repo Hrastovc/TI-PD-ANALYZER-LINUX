@@ -21,4 +21,5 @@ dist/
 
 # local captures (tests/data is tracked explicitly)
 /captures/
+/usb-c-*
 /*.pda

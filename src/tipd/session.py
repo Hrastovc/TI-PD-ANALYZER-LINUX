@@ -22,6 +22,8 @@ T_SENDER_RESPONSE = 0.036  # tSenderResponse max is 33 ms
 T_PS_TRANSITION = 0.55  # tPSTransition max, SPR
 T_PS_TRANSITION_EPR = 1.02
 T_VDM_RESPONSE = 0.030  # tVDMSenderResponse max
+T_DP_START = 2.0  # docks drop HPD once while they set up their DisplayPort hub
+T_HPD_BACK = 3.0  # HPD low for longer than this is reported as lost
 VITALS_GAP = 0.25  # vitals normally arrive every 15-25 ms
 VBUS_PRESENT = 3500  # mV; vSafe5V needs at least 4.75 V at the source
 VBUS_GONE = 1000
@@ -144,6 +146,9 @@ class Session:
         self._last_id: dict[tuple, tuple[int, int, Event]] = {}
         self._reasm = Reassembler()
         self._vbus_bad = self._ibus_bad = 0
+        self._swap_t: float | None = None
+        self._hpd_drop: Event | None = None
+        self._dp_since = 0.0
         self.epr = False
         self.dp: dict = {}
         self.active_modes: set[int] = set()
@@ -243,17 +248,18 @@ class Session:
     def _typec(self, ev: Event, p: bytes):
         eid, ev.name, cc1, cc2 = titan.decode_typec(p)
         ev.summary = f"CC1 {cc1}, CC2 {cc2}"
-        ev.nodes = [Node("Event", f"{eid} {ev.name}"), Node("CC1", cc1), Node("CC2", cc2)]
         if eid == 0:
             vbus = self.vitals[-1].vbus_mv if self.vitals else 0
             # The same event also reports a power role swap, during which the partner stays.
-            swap = any(e.name in ("PR_Swap", "FR_Swap") for e in self.events[-12:-1])
-            if not swap:
+            if self._swap_t is not None and ev.t - self._swap_t < 1:
+                ev.name = "Source is changing sides (power role swap)"
+            else:
                 self._reset_link(forget_partner=True)
                 self.attached = False
             ev.summary += f", VBUS {volts(vbus)}" if self.vitals else ""
         elif eid not in (8, 9):
             self.attached = True
+        ev.nodes = [Node("Event", f"{eid} {ev.name}"), Node("CC1", cc1), Node("CC2", cc2)]
         self.cc = (cc1, cc2)
         # Under a PD 3.x contract the source uses Rp for collision avoidance, not to advertise current.
         if eid == 8 and "3.x" in self.revision.values():
@@ -317,12 +323,18 @@ class Session:
         if self._accepted and t - self._accepted.t > (T_PS_TRANSITION_EPR if self.epr else T_PS_TRANSITION):
             ev, self._accepted = self._accepted, None
             self.find(ERROR, "no-ps-rdy", "The source accepted a request but never sent PS_RDY", ev)
+        if self._hpd_drop and t - self._hpd_drop.t > T_HPD_BACK:
+            self._hpd_stays_low()
         for key, ev in list(self._vdm_wait.items()):
             if t - ev.t > T_VDM_RESPONSE + 0.05:
                 del self._vdm_wait[key]
                 who = "The cable did not answer" if key != "SOP" else "The partner did not answer"
                 if ev.acked:
                     self.find(WARNING, "vdm-timeout", f"{who} {ev.summary}", ev)
+
+    def _hpd_stays_low(self):
+        ev, self._hpd_drop = self._hpd_drop, None
+        self.find(WARNING, "hpd-lost", "HPD went low and stayed low: the display side dropped its connection", ev)
 
     def _no_ack(self, p: Event):
         self._pending_ack = None
@@ -418,8 +430,9 @@ class Session:
         self.attached = True
         self.data_role[m.sender] = "DFP" if m.dfp else "UFP"
         self.revision[m.sender] = {1: "2.0", 2: "3.x"}.get(m.revision, "1.0")
+        asked = None
         if self._awaiting and self._awaiting[0].sender != m.sender:
-            self._awaiting = None
+            asked, self._awaiting = self._awaiting[0].name, None
         n = m.name
         if n in ("Source_Capabilities", "EPR_Source_Capabilities"):
             objs = m.objects if payload is None else epr_objects(payload)
@@ -447,7 +460,12 @@ class Session:
             self._check_request(ev, rdo)
             self._expect(ev, "answer")
         elif n == "Accept":
-            if self._request and m.source:
+            if asked in ("PR_Swap", "FR_Swap"):
+                # VBUS goes away and the other side becomes the source, so nothing agreed so far holds.
+                self._swap_t = ev.t
+                self.contract = self._request = None
+                self.source_caps, self.sink_caps = [], []
+            elif self._request and m.source:
                 self._accepted = ev
         elif n in ("Reject", "Wait"):
             if self._request and m.source:
@@ -479,17 +497,19 @@ class Session:
                 ),
                 None,
             )
-            self.find(
-                INFO,
-                "not-supported",
-                f"The {m.sender.lower()} does not support {prev.name if prev else 'a message'}",
-                ev,
-            )
+            what = "a message"
+            if prev:
+                what = prev.name
+                if what == "Vendor_Defined":
+                    what = prev.summary
+                    self._vdm_wait.pop(m.sop, None)  # a PD 3.x port may answer a VDM this way
+            self.find(INFO, "not-supported", f"The {m.sender.lower()} does not support {what}", ev)
         elif n == "PS_RDY":
             if self._accepted and m.source and self._request and self._request[0].pdo:
                 rdo = self._request[0]
                 self.contract = Contract(rdo.pdo, rdo, self._request[1].t, ev.t)
                 self._vbus_bad = self._ibus_bad = 0
+                self._swap_t = None
                 self._check_cable(ev)
             self._accepted = self._request = None
         elif n == "Soft_Reset":
@@ -601,6 +621,7 @@ class Session:
             self._dp_status(ev, vdos[0])
         elif svid == vdm.SVID_DP and cmd == 0x11:
             if "requested" in self.dp:
+                self._dp_since = ev.t
                 self.dp["config"] = self.dp["requested"]
                 self.active_modes.add(vdm.SVID_DP)
 
@@ -609,7 +630,13 @@ class Session:
         self.active_modes.add(vdm.SVID_DP)
         was, now = self.dp.get("status"), bool(vdo & 0x80)
         if was is not None and was & 0x80 and not now:
-            self.find(WARNING, "hpd-lost", "HPD went low: the display side dropped its connection", ev)
+            self._hpd_drop = ev
+        elif now and self._hpd_drop:
+            drop, self._hpd_drop = self._hpd_drop, None
+            if self._dp_since and drop.t - self._dp_since < T_DP_START:
+                self.find(INFO, "hpd-restart", "HPD went low and came back while DisplayPort was starting", drop)
+            else:
+                self.find(WARNING, "hpd-lost", "HPD went low and came back: the display side reconnected", drop)
         self.dp["status"] = vdo
         self.dp["irqs"] = self.dp.get("irqs", 0) + (vdo >> 8 & 1)
 
@@ -619,6 +646,8 @@ class Session:
         """Checks that only make sense once the capture is complete."""
         if self._pending_ack:
             self._no_ack(self._pending_ack)
+        if self._hpd_drop:
+            self._hpd_stays_low()
         pd = sum(v for k, v in self.pd_counts.items() if k != "GoodCRC")
         if self.vitals:
             v = self.vitals[-1]

@@ -108,6 +108,40 @@ def test_real_vconn_swap():
     assert not [f for f in s.findings if f.level != "info"]
 
 
+def test_real_attach():
+    """Unplugged and replugged: contract, power role swap, cable identity and DP entry on real hardware.
+
+    The handheld's kernel logged the same 45 SOP messages. It cannot see the four between dock and cable.
+    """
+    s = pda.load(DATA / "hp-g5-attach.pda")
+    pd = [e for e in s.events if e.message and e.name != "GoodCRC"]
+    assert all(e.acked for e in pd)
+    assert [(e.sender, e.name) for e in pd if e.sop == "SOP'"] == [
+        ("Port", "Soft_Reset"),
+        ("Cable", "Accept"),
+        ("Port", "Vendor_Defined"),
+        ("Cable", "Vendor_Defined"),
+    ]
+    assert s.contract.text() == "9 V 2 A" and len(s.source_caps) == 5
+    assert s.data_role == {"Source": "UFP", "Sink": "DFP"}
+    st = s.dp_state()
+    assert (st["pin"], st["lanes"], st["hpd"]) == ("D", 2, True)
+    # Normal start-up: VBUS collapsing in the role swap and the dock's HPD restart are not faults.
+    assert codes(s) == {"not-supported", "hpd-restart"} and all(f.level == "info" for f in s.findings)
+    kinds = [e.name for e in s.events if e.kind == "typec"]
+    assert kinds.count("Detach") == 1 and kinds.count("Source is changing sides (power role swap)") == 1
+
+
+def test_hpd_that_stays_low_is_a_fault():
+    raw = (DATA / "hp-g5-attach.pda").read_bytes()
+    records = titan.StreamParser().feed(raw)
+    full = pda.load_bytes(raw)
+    low = next(e for e in full.events if e.summary.endswith("HPD low") and "Attention" in e.summary)
+    cut = [r for r in records if r.type == titan.START_TIME or r.time - full.start_time <= low.t + 0.01]
+    s = pda.load_bytes(b"".join(r.raw for r in cut))
+    assert "hpd-lost" in codes(s)
+
+
 def test_real_dp_attention():
     s = pda.load(DATA / "hp-g5-dp-attention.pda")
     pd = [e for e in s.events if e.message and e.name != "GoodCRC"]
