@@ -1,0 +1,58 @@
+{
+  "id": "packet_types",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "types": [
+    {
+      "id": 10,
+      "name": "HEARTBEAT",
+      "gui": "ignored"
+    },
+    {
+      "id": 11,
+      "name": "VITAL_MEASUREMENTS",
+      "payload": 12,
+      "min_total": 28
+    },
+    {
+      "id": 12,
+      "name": "PD_RX_VALID"
+    },
+    {
+      "id": 13,
+      "name": "PD_HARDRESET"
+    },
+    {
+      "id": 14,
+      "name": "PD_CABLERESET"
+    },
+    {
+      "id": 15,
+      "name": "PD_INVALID_BITTIME"
+    },
+    {
+      "id": 16,
+      "name": "PD_RX_BAD_CRC"
+    },
+    {
+      "id": 17,
+      "name": "TYPEC_EVENT",
+      "payload": 2
+    },
+    {
+      "id": 18,
+      "name": "FW_LOG_EVENT",
+      "gui": "logged to .pda only; not decoded in UI"
+    },
+    {
+      "id": 19,
+      "name": "SNIFFER_START_TIME",
+      "total": 32,
+      "pda_only_host_synthetic": true
+    },
+    {
+      "id": 20,
+      "name": "INVALID"
+    }
+  ],
+  "additional_types_found_in_gui": "none beyond 10-20"
+}

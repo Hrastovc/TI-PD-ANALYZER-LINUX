@@ -1,0 +1,35 @@
+{
+  "id": "pd_hardware_status",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "offset": 16,
+  "size": 4,
+  "byte16": {
+    "bit4": "preamble_decoded",
+    "bit5": "sop_decoded",
+    "bit6": "crc_ok",
+    "bit7": "eop_received",
+    "bits0_3": "UNKNOWN observed nonzero in fixture"
+  },
+  "byte17": {
+    "bit0": "data_bitstream",
+    "bit1": "invalid_bit_time",
+    "bit2": "hard_reset",
+    "bit3": "cable_reset",
+    "bits4_6": "sop_type",
+    "bit7": "UNKNOWN"
+  },
+  "bytes18_19_le": "message_length_bits",
+  "sop_type_enum": [
+    "SOP",
+    "SOPp",
+    "SOPpp",
+    "SOPpd",
+    "SOPppd"
+  ],
+  "not_found_in_gui": [
+    "explicit active_cc_channel field",
+    "plug_vs_recep PD direction field",
+    "raw CRC value field separate from crc_ok bit"
+  ],
+  "note": "CC plug/recep distinction exists for voltage measurements, not proven as PD direction metadata"
+}

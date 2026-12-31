@@ -1,0 +1,23 @@
+{
+  "id": "firmware_versions",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "hi_version_reg": {
+    "addr": "0x0F",
+    "read_len": 5,
+    "layout": "byte0==4 length; version bytes[4..1] printed as HH.HH.HH.HH"
+  },
+  "image_trailer_version_bytes": {
+    "seek": "file_length-8",
+    "read": 4,
+    "note": "GUI reads installed image version from these 4 bytes"
+  },
+  "image_footer": {
+    "magic": "DEADC0DE",
+    "tag": "ACE1",
+    "observed_fields_le": [
+      "0x00001700",
+      "0x19283746"
+    ]
+  },
+  "observed_live": "00.00.07.12"
+}

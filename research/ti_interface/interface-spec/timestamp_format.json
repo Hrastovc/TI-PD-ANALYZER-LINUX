@@ -1,0 +1,17 @@
+{
+  "id": "timestamp_format",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "packet": {
+    "ts_100ns": "msb*50000 + cnt*0.8333",
+    "duration_us": "delta/3.0",
+    "display_base": "SnifferStartLocalTime.AddTicks(pkt_ts - SnifferStartTimeStamp100ns)"
+  },
+  "start_response_6b": {
+    "u32_coarse@0": true,
+    "u16_fine@4": true,
+    "formula": "coarse*50000 + fine*0.8333"
+  },
+  "constants_not_rationalized": "Keep 0.8333 literal to match official double math",
+  "event_meaning": "Used as packet/measurement timestamp basis relative to start; duration separate; exact PHY edge (preamble vs EOP) not named beyond GetStartTimeStampRawValue usage",
+  "rollover": "UNKNOWN"
+}

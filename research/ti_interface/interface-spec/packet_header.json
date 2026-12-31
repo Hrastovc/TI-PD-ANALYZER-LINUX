@@ -1,0 +1,45 @@
+{
+  "id": "packet_header",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "size": 16,
+  "endianness": "little",
+  "fields": [
+    {
+      "offset": 0,
+      "width": 32,
+      "name": "magic",
+      "value": "0xDEADCAFE"
+    },
+    {
+      "offset": 4,
+      "width": 16,
+      "name": "ts_cnt",
+      "type": "u16"
+    },
+    {
+      "offset": 6,
+      "width": 16,
+      "name": "ts_delta",
+      "type": "u16"
+    },
+    {
+      "offset": 8,
+      "width": 32,
+      "name": "ts_msb_5ms",
+      "type": "u32"
+    },
+    {
+      "offset": 12,
+      "width": 16,
+      "name": "total_length",
+      "type": "u16",
+      "includes_header": true
+    },
+    {
+      "offset": 14,
+      "width": 16,
+      "name": "packet_type_u16",
+      "effective": "low8"
+    }
+  ]
+}

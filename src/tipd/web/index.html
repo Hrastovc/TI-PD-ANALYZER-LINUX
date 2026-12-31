@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tipd</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='9' width='28' height='14' rx='7' fill='none' stroke='%23257de0' stroke-width='3'/><rect x='9' y='14.5' width='14' height='3' rx='1.5' fill='%23257de0'/></svg>">
+<link rel="stylesheet" href="style.css">
+<header>
+  <button id="rec" class="primary"><span class="dot"></span><span id="rec-label">Record</span></button>
+  <button id="open">Open</button>
+  <input id="file" type="file" accept=".pda" hidden>
+  <label class="select">Save as
+    <select id="save">
+      <option value="">choose a format</option>
+      <option value="pda">Capture (.pda)</option>
+      <option value="html">Report (HTML)</option>
+      <option value="md">Report (Markdown)</option>
+      <option value="jsonl">All events (JSON lines)</option>
+      <option value="csv">Measurements (CSV)</option>
+    </select>
+  </label>
+  <span id="name"></span>
+  <span id="device"></span>
+</header>
+<div id="error" role="alert" hidden></div>
+<section id="tiles" aria-label="Current values"></section>
+<section id="charts">
+  <div class="bar">
+    <button id="fit">Fit all</button>
+    <button id="follow" aria-pressed="true">Follow live</button>
+    <span id="range"></span>
+    <span class="hint">Scroll to zoom, drag to pan, click to find the nearest message</span>
+  </div>
+  <canvas id="plot" role="img" aria-label="VBUS, current and CC voltages over time"></canvas>
+  <div id="tip" hidden></div>
+</section>
+<main>
+  <section id="log">
+    <div class="bar">
+      <input id="search" type="search" placeholder="Filter messages" aria-label="Filter messages">
+      <select id="sop" aria-label="SOP type">
+        <option value="">All SOP types</option>
+        <option value="SOP">SOP (port to port)</option>
+        <option value="cable">SOP' and SOP'' (cable)</option>
+        <option value="bad">Problems only</option>
+      </select>
+      <label><input id="crc" type="checkbox"> GoodCRC</label>
+      <span id="count"></span>
+    </div>
+    <div class="row head"><span>Time</span><span>Delta</span><span>SOP</span><span>From</span><span>Message</span></div>
+    <div id="list" tabindex="0" role="listbox" aria-label="Messages"><div id="space"><div id="rows"></div></div></div>
+  </section>
+  <aside>
+    <nav role="tablist">
+      <button role="tab" data-tab="findings">Findings</button>
+      <button role="tab" data-tab="link">Connection</button>
+      <button role="tab" data-tab="detail">Message</button>
+      <button role="tab" data-tab="dut">Device</button>
+    </nav>
+    <div id="findings" class="pane"></div>
+    <div id="link" class="pane"></div>
+    <div id="detail" class="pane"></div>
+    <div id="dut" class="pane"></div>
+  </aside>
+</main>
+<script src="app.js"></script>
+</html>

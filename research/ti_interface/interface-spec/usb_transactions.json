@@ -1,0 +1,53 @@
+{
+  "id": "usb_transactions",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "sequences": {
+    "connect": [
+      "openLibUsb",
+      "enumerate VID/PID",
+      "open+claim iface0",
+      "HI_READ 0x0F len5"
+    ],
+    "start_capture": [
+      "ensure mode sniffer via HI_TITAN_MODE+DISC if needed",
+      "START_W_MEAS or START_WO_MEAS len6",
+      "spawn producer+consumer"
+    ],
+    "drain_loop": [
+      "IN 0xFB addr1 len16",
+      "if DEADCAFE and size>16 then IN 0xFB remainder",
+      "enqueue raw packet"
+    ],
+    "stop_capture": [
+      "cancel threads",
+      "IN 0xF9 addr1 len4",
+      "clear queue"
+    ]
+  },
+  "examples": [
+    {
+      "name": "hi_version_read",
+      "bmRequestType": "0xC0",
+      "bRequest": "0xFE",
+      "wValue": 15,
+      "wIndex": 0,
+      "wLength": 5
+    },
+    {
+      "name": "sniffer_header_poll",
+      "bmRequestType": "0xC0",
+      "bRequest": "0xFB",
+      "wValue": 1,
+      "wIndex": 0,
+      "wLength": 16
+    },
+    {
+      "name": "start_with_meas",
+      "bmRequestType": "0xC0",
+      "bRequest": "0xFA",
+      "wValue": 1,
+      "wIndex": 0,
+      "wLength": 6
+    }
+  ]
+}

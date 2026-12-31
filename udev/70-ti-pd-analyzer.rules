@@ -1,0 +1,2 @@
+# TI-PD-ANALYZER (0451:ace9): access for local logins and for group plugdev
+SUBSYSTEM=="usb", ATTR{idVendor}=="0451", ATTR{idProduct}=="ace9", MODE="0660", GROUP="plugdev", TAG+="uaccess"

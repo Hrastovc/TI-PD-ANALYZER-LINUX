@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TI Titan Interface Spec Document",
+  "type": "object",
+  "required": [
+    "id",
+    "confidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "firmware_applicability": {
+      "type": "string"
+    }
+  }
+}

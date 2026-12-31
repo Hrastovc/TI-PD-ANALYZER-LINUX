@@ -1,0 +1,47 @@
+{
+  "id": "unknown_fields",
+  "items": [
+    {
+      "field": "meas u32 bits30-31",
+      "status": "UNKNOWN"
+    },
+    {
+      "field": "meas u16@4 bits10-15",
+      "status": "UNKNOWN"
+    },
+    {
+      "field": "current sign polarity convention",
+      "status": "UNKNOWN",
+      "note": "GUI uses abs()"
+    },
+    {
+      "field": "device capture buffer capacity",
+      "status": "UNKNOWN"
+    },
+    {
+      "field": "overflow/loss counter",
+      "status": "UNKNOWN"
+    },
+    {
+      "field": "0xFC USB_READ_SIZE behavior",
+      "status": "UNKNOWN"
+    },
+    {
+      "field": "pd hw_status byte16 bits0-3",
+      "status": "UNKNOWN"
+    },
+    {
+      "field": "FW_LOG_EVENT payload layout",
+      "status": "UNKNOWN",
+      "note": "GUI ignores"
+    },
+    {
+      "field": "firmware plaintext memory map",
+      "status": "BLOCKED"
+    },
+    {
+      "field": "oscillator exact Hz",
+      "status": "STRONGLY_INFERRED from 5ms/0.8333 constants only"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "hi_register_response_format": "Reads commonly return a length-prefixed buffer (e.g. VERSION: byte0==4 length, bytes1..4 version).",
+  "registers": [
+    {
+      "addr": "0x03",
+      "name": "HI_MODE_REG"
+    },
+    {
+      "addr": "0x05",
+      "name": "HI_UID_REG"
+    },
+    {
+      "addr": "0x08",
+      "name": "HI_CMD1_REG",
+      "width_typical": 5,
+      "notes": "4CC command / status; !CMD = 0x21 0x43 0x4D 0x44"
+    },
+    {
+      "addr": "0x09",
+      "name": "HI_DATA1_REG",
+      "notes": "4CC payload"
+    },
+    {
+      "addr": "0x0F",
+      "name": "HI_VERSION_REG",
+      "read_len": 5,
+      "parse": "version string = bytes[4].bytes[3].bytes[2].bytes[1] as hex"
+    },
+    {
+      "addr": "0x1E",
+      "name": "HI_CMD_REG",
+      "notes": "alternate CMD register field in TitanUSB instance fields"
+    },
+    {
+      "addr": "0x1F",
+      "name": "HI_DATA_REG"
+    },
+    {
+      "addr": "0x26",
+      "name": "HI_EXT_DATA_REG"
+    },
+    {
+      "addr": "0x2E",
+      "name": "HI_BUILD_DESC_REG"
+    },
+    {
+      "addr": "0x2F",
+      "name": "HI_BUILD_DEVICE_INFO_REG"
+    },
+    {
+      "addr": "0x30",
+      "name": "HI_RX_SRC_CAP_REG"
+    },
+    {
+      "addr": "0x33",
+      "name": "HI_TX_SNK_CAP_REG"
+    },
+    {
+      "addr": "0x35",
+      "name": "HI_ACTIVE_CONTRACT_REG"
+    },
+    {
+      "addr": "0x37",
+      "name": "HI_AUTO_NEG_SINK"
+    },
+    {
+      "addr": "0xF7",
+      "name": "HI_TITAN_MODE_REG",
+      "write_len_mode_change": 4,
+      "sniffer_force_write_len": 1,
+      "layout": {
+        "byte0": "mode enum 0..6",
+        "byte1_2": "debug-acc orientation/delay/Rp bitfields",
+        "byte3": "cc_noise_duration | (cc_noise_delay<<4)",
+        "byte4": "0 on write path examined"
+      }
+    }
+  ],
+  "max_read": 63,
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "id": "registers"
+}

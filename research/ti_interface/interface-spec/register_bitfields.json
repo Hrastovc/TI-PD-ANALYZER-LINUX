@@ -1,0 +1,14 @@
+{
+  "id": "register_bitfields",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "HI_TITAN_MODE_REG_0xF7_write": {
+    "byte0": "mode 0..6",
+    "bytes1_2": "debug-acc orientation/delay/Rp packed",
+    "byte3": "noise_duration | (noise_delay<<4)",
+    "classification": "ELECTRICALLY_ACTIVE when committing via DISC"
+  },
+  "HI_CMD1_status_bytes1_4": {
+    "idle": "00000000",
+    "ready_for_data": "!CMD"
+  }
+}

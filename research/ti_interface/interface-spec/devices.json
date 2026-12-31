@@ -1,0 +1,18 @@
+{
+  "id": "devices",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "devices": [
+    {
+      "name": "TI Titan PD Sniffer / TI-PD-ANALYZER",
+      "usb_vid": "0x0451",
+      "usb_pid": "0xACE9",
+      "speed": "low",
+      "endpoints": [
+        "EP0 control only"
+      ],
+      "interface": 0,
+      "serial": "32-byte ASCII UUID string",
+      "max_devices_enumerated": 8
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "vectors": [
+    {
+      "name": "vbus_adc_0",
+      "note": "zero",
+      "payload_hex": "00908107280025f80200ffff",
+      "raw": {
+        "vbus_adc_10bit": 0,
+        "cc1_adc_10bit": 100,
+        "cc2_recep_adc_10bit": 120,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 40,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": -2011,
+        "cc1_current_raw_i16": 2,
+        "cc2_current_raw_i16": -1
+      },
+      "converted": {
+        "VBUS_mV": 0,
+        "CC1_mV": 500,
+        "CC2_recep_mV": 600,
+        "CC2_plug_mV": 1000,
+        "VBUS_mA_magnitude": 670,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": -1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": -1
+      }
+    },
+    {
+      "name": "vbus_adc_64",
+      "note": "~5V-ish",
+      "payload_hex": "40908107280025f80200ffff",
+      "raw": {
+        "vbus_adc_10bit": 64,
+        "cc1_adc_10bit": 100,
+        "cc2_recep_adc_10bit": 120,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 40,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": -2011,
+        "cc1_current_raw_i16": 2,
+        "cc2_current_raw_i16": -1
+      },
+      "converted": {
+        "VBUS_mV": 4987,
+        "CC1_mV": 500,
+        "CC2_recep_mV": 600,
+        "CC2_plug_mV": 1000,
+        "VBUS_mA_magnitude": 670,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": -1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": -1
+      }
+    },
+    {
+      "name": "vbus_adc_109",
+      "note": "observed-ish",
+      "payload_hex": "6d908107280025f80200ffff",
+      "raw": {
+        "vbus_adc_10bit": 109,
+        "cc1_adc_10bit": 100,
+        "cc2_recep_adc_10bit": 120,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 40,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": -2011,
+        "cc1_current_raw_i16": 2,
+        "cc2_current_raw_i16": -1
+      },
+      "converted": {
+        "VBUS_mV": 8985,
+        "CC1_mV": 500,
+        "CC2_recep_mV": 600,
+        "CC2_plug_mV": 1000,
+        "VBUS_mA_magnitude": 670,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": -1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": -1
+      }
+    },
+    {
+      "name": "vbus_adc_233",
+      "note": "~20V-ish",
+      "payload_hex": "e9908107280025f80200ffff",
+      "raw": {
+        "vbus_adc_10bit": 233,
+        "cc1_adc_10bit": 100,
+        "cc2_recep_adc_10bit": 120,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 40,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": -2011,
+        "cc1_current_raw_i16": 2,
+        "cc2_current_raw_i16": -1
+      },
+      "converted": {
+        "VBUS_mV": 20004,
+        "CC1_mV": 500,
+        "CC2_recep_mV": 600,
+        "CC2_plug_mV": 1000,
+        "VBUS_mA_magnitude": 670,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": -1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": -1
+      }
+    },
+    {
+      "name": "vbus_adc_512",
+      "note": "mid",
+      "payload_hex": "00928107280025f80200ffff",
+      "raw": {
+        "vbus_adc_10bit": 512,
+        "cc1_adc_10bit": 100,
+        "cc2_recep_adc_10bit": 120,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 40,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": -2011,
+        "cc1_current_raw_i16": 2,
+        "cc2_current_raw_i16": -1
+      },
+      "converted": {
+        "VBUS_mV": 44795,
+        "CC1_mV": 500,
+        "CC2_recep_mV": 600,
+        "CC2_plug_mV": 1000,
+        "VBUS_mA_magnitude": 670,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": -1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": -1
+      }
+    },
+    {
+      "name": "vbus_adc_1023",
+      "note": "full-scale",
+      "payload_hex": "ff938107280025f80200ffff",
+      "raw": {
+        "vbus_adc_10bit": 1023,
+        "cc1_adc_10bit": 100,
+        "cc2_recep_adc_10bit": 120,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 40,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": -2011,
+        "cc1_current_raw_i16": 2,
+        "cc2_current_raw_i16": -1
+      },
+      "converted": {
+        "VBUS_mV": 90200,
+        "CC1_mV": 500,
+        "CC2_recep_mV": 600,
+        "CC2_plug_mV": 1000,
+        "VBUS_mA_magnitude": 670,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": -1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": -1
+      }
+    },
+    {
+      "name": "unusual_u16_20848_as_payload_prefix",
+      "payload_hex": "705100000000000000000000",
+      "if_misread_as_independent_u16_vbus_field": 20848,
+      "actual_vbus_adc_low10": 368,
+      "raw": {
+        "vbus_adc_10bit": 368,
+        "cc1_adc_10bit": 20,
+        "cc2_recep_adc_10bit": 0,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 0,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": 0,
+        "cc1_current_raw_i16": 0,
+        "cc2_current_raw_i16": 0
+      },
+      "converted": {
+        "VBUS_mV": 31999,
+        "CC1_mV": 100,
+        "CC2_recep_mV": 0,
+        "CC2_plug_mV": 0,
+        "VBUS_mA_magnitude": 0,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": 1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": 1
+      }
+    },
+    {
+      "name": "unusual_u16_53632_as_payload_prefix",
+      "payload_hex": "80d100000000000000000000",
+      "if_misread_as_independent_u16_vbus_field": 53632,
+      "actual_vbus_adc_low10": 384,
+      "raw": {
+        "vbus_adc_10bit": 384,
+        "cc1_adc_10bit": 52,
+        "cc2_recep_adc_10bit": 0,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 0,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": 0,
+        "cc1_current_raw_i16": 0,
+        "cc2_current_raw_i16": 0
+      },
+      "converted": {
+        "VBUS_mV": 33421,
+        "CC1_mV": 260,
+        "CC2_recep_mV": 0,
+        "CC2_plug_mV": 0,
+        "VBUS_mA_magnitude": 0,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": 1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": 1
+      }
+    },
+    {
+      "name": "seeport_observed_six_u16_reinterpreted",
+      "payload_hex": "6d008011390025f80200ffff",
+      "raw": {
+        "vbus_adc_10bit": 109,
+        "cc1_adc_10bit": 0,
+        "cc2_recep_adc_10bit": 280,
+        "bits30_31": 0,
+        "cc2_plug_adc_10bit": 57,
+        "bytes4_5_high_bits": 0,
+        "vbus_current_raw_i16": -2011,
+        "cc1_current_raw_i16": 2,
+        "cc2_current_raw_i16": -1
+      },
+      "converted": {
+        "VBUS_mV": 8985,
+        "CC1_mV": 0,
+        "CC2_recep_mV": 1400,
+        "CC2_plug_mV": 1425,
+        "VBUS_mA_magnitude": 670,
+        "CC1_mA_magnitude": 0,
+        "CC2_mA_magnitude": 0,
+        "VBUS_current_sign": -1,
+        "CC1_current_sign": 1,
+        "CC2_current_sign": -1
+      }
+    }
+  ],
+  "formulas_source": "Titan_gui.dll VitalMeasDecoder (ilspy)"
+}

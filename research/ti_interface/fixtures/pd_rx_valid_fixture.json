@@ -1,0 +1,27 @@
+{
+  "name": "upstream_pd_rx_valid",
+  "source": "American-Embedded/ti_pd_reverse_engineering (live capture)",
+  "packet_hex": "deadcafe7a22920a76be060026000c00f100900081312c910120c8d0022096c003207298f7ea",
+  "header": {
+    "magic": "deadcafe",
+    "ts_cnt_u16": 8826,
+    "ts_delta_u16": 2706,
+    "duration_us": 902.0,
+    "ts_msb_5ms_u32": 441974,
+    "timestamp_100ns": 22098707354,
+    "total_length": 38,
+    "packet_type": 12
+  },
+  "pd": {
+    "hw_status_bytes": "f1009000",
+    "preamble_decoded": true,
+    "sop_decoded": true,
+    "crc_ok": true,
+    "eop_received": true,
+    "sop_type": 0,
+    "message_length_bits": 144,
+    "pd_header": 12673,
+    "message_type": 1,
+    "payload_and_crc_hex": "2c910120c8d0022096c003207298f7ea"
+  }
+}

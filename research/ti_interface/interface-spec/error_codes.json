@@ -1,0 +1,29 @@
+{
+  "id": "error_codes",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "hi_access": {
+    "0": "SUCCESS",
+    "1": "READ_FAIL",
+    "2": "WRITE_FAIL",
+    "3": "CMD_QUEUE_FULL"
+  },
+  "sfw": {
+    "HI_READ_KEY_ERROR": 2,
+    "HI_READ_SIGN_ERROR": 3,
+    "HI_READ_DATA_ERROR": 4,
+    "HI_SFWI_ERROR": 16,
+    "HI_SFWD_ERROR": 32,
+    "HI_SFWU_ERROR": 32,
+    "HI_SFWS_ERROR": 48
+  },
+  "tfu_enum": "see frmTfuUpdate.tTFUxResponse in private decompile; values 0.. many",
+  "producer_debug_codes": {
+    "1": "more bytes than packet size",
+    "2": "short remainder",
+    "3": "short header (<14/16)",
+    "4": "bad magic",
+    "5": "initial USB read failed",
+    "6": "unable to start",
+    "7": "unable to stop"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "usb_requests",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "timeout_ms": {
+    "value": 2000,
+    "evidence": "TitanWrapper usbep_xfer immediate 0x7d0"
+  },
+  "bmRequestType": {
+    "IN": "0xC0",
+    "OUT": "0x40",
+    "note": "Managed passes 0x80/0x00; wrapper forces vendor type"
+  },
+  "write_chunk": 64,
+  "requests": [
+    {
+      "bRequest": "0xFE",
+      "name": "HI_READ",
+      "dir": "IN",
+      "wValue": "reg",
+      "wIndex": 0,
+      "example": {
+        "reg": 15,
+        "len": 5
+      }
+    },
+    {
+      "bRequest": "0xFD",
+      "name": "HI_WRITE",
+      "dir": "OUT",
+      "wValue": "reg",
+      "wIndex": "len",
+      "example": {
+        "reg": 247,
+        "len": 1,
+        "data_hex": "00"
+      }
+    },
+    {
+      "bRequest": "0xFC",
+      "name": "USB_READ_SIZE",
+      "dir": "IN",
+      "status": "WEAKLY_INFERRED",
+      "note": "Constant only; no managed call site"
+    },
+    {
+      "bRequest": "0xFB",
+      "name": "SNIFFER_BUFFER",
+      "dir": "IN",
+      "wValue": 1,
+      "semantics": "consumes next queued bytes up to wLength; empty=>len<=0; not a peek"
+    },
+    {
+      "bRequest": "0xFA",
+      "name": "START_W_MEAS",
+      "dir": "IN",
+      "wValue": 1,
+      "wLength": 6
+    },
+    {
+      "bRequest": "0xF9",
+      "name": "STOP",
+      "dir": "IN",
+      "wValue": 1,
+      "wLength": 4
+    },
+    {
+      "bRequest": "0xF6",
+      "name": "START_WO_MEAS",
+      "dir": "IN",
+      "wValue": 1,
+      "wLength": 6
+    }
+  ]
+}

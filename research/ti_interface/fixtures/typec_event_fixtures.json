@@ -1,0 +1,268 @@
+{
+  "fixtures": [
+    {
+      "payload_hex": "0000",
+      "event_id": 0,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0041",
+      "event_id": 0,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0052",
+      "event_id": 0,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0033",
+      "event_id": 0,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0100",
+      "event_id": 1,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0141",
+      "event_id": 1,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0152",
+      "event_id": 1,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0133",
+      "event_id": 1,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0200",
+      "event_id": 2,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0241",
+      "event_id": 2,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0252",
+      "event_id": 2,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0233",
+      "event_id": 2,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0300",
+      "event_id": 3,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0341",
+      "event_id": 3,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0352",
+      "event_id": 3,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0333",
+      "event_id": 3,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0400",
+      "event_id": 4,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0441",
+      "event_id": 4,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0452",
+      "event_id": 4,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0433",
+      "event_id": 4,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0500",
+      "event_id": 5,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0541",
+      "event_id": 5,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0552",
+      "event_id": 5,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0533",
+      "event_id": 5,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0600",
+      "event_id": 6,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0641",
+      "event_id": 6,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0652",
+      "event_id": 6,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0633",
+      "event_id": 6,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0700",
+      "event_id": 7,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0741",
+      "event_id": 7,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0752",
+      "event_id": 7,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0733",
+      "event_id": 7,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0800",
+      "event_id": 8,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0841",
+      "event_id": 8,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0852",
+      "event_id": 8,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0833",
+      "event_id": 8,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0900",
+      "event_id": 9,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0941",
+      "event_id": 9,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0952",
+      "event_id": 9,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0933",
+      "event_id": 9,
+      "cc1": 3,
+      "cc2": 3
+    },
+    {
+      "payload_hex": "0a00",
+      "event_id": 10,
+      "cc1": 0,
+      "cc2": 0
+    },
+    {
+      "payload_hex": "0a41",
+      "event_id": 10,
+      "cc1": 1,
+      "cc2": 4
+    },
+    {
+      "payload_hex": "0a52",
+      "event_id": 10,
+      "cc1": 2,
+      "cc2": 5
+    },
+    {
+      "payload_hex": "0a33",
+      "event_id": 10,
+      "cc1": 3,
+      "cc2": 3
+    }
+  ]
+}

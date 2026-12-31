@@ -1,0 +1,23 @@
+{
+  "id": "firmware_update_protocol",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "managed_entry": "TitanUSB.updateTitanFirmware(path, secureFlag=0, ref progress)",
+  "stages_secure": [
+    "parse image key/signature",
+    "SFWi",
+    "SFWd chunks",
+    "SFWu",
+    "SFWs signature/key",
+    "optional GAID"
+  ],
+  "stages_tfu": [
+    "TFUR query",
+    "DISC",
+    "TFUS",
+    "TFUD chunks",
+    "TFUE",
+    "TFUX status"
+  ],
+  "classification": "FIRMWARE_MODIFYING",
+  "reference_impl_exposure": "definitions only; not executable by default"
+}

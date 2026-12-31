@@ -1,0 +1,44 @@
+{
+  "register": "0xF7 HI_TITAN_MODE_REG",
+  "apply": "write mode config then DISC 4CC with data 0x64",
+  "modes": [
+    {
+      "value": 0,
+      "name": "TITAN_MODE_SNIFFER",
+      "supported": true
+    },
+    {
+      "value": 1,
+      "name": "TITAN_MODE_CABLE_ACE",
+      "supported": true
+    },
+    {
+      "value": 2,
+      "name": "TITAN_MODE_AUDIO_ACC",
+      "supported": true
+    },
+    {
+      "value": 3,
+      "name": "TITAN_MODE_DEBUG_ACC_SRC",
+      "supported": true
+    },
+    {
+      "value": 4,
+      "name": "TITAN_MODE_DEBUG_ACC_SNK",
+      "supported": true
+    },
+    {
+      "value": 5,
+      "name": "TITAN_MODE_CC_NOISE_GENERATOR",
+      "supported": true,
+      "params": "duration 1..15 ms, delay 1..15 ms"
+    },
+    {
+      "value": 6,
+      "name": "TITAN_MODE_SINK_ONLY_DEVICE",
+      "supported": true
+    }
+  ],
+  "safety": "Non-sniffer modes can alter CC electrical behavior. Static analysis only; do not activate experimentally without hardware safety review.",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION"
+}

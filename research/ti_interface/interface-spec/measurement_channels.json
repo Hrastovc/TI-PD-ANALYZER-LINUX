@@ -1,0 +1,47 @@
+{
+  "channels": [
+    {
+      "id": "VBUS_V",
+      "name": "VBUS voltage",
+      "unit": "mV then /1000 for V",
+      "source_field": "vbus_adc_10bit"
+    },
+    {
+      "id": "VBUS_I",
+      "name": "VBUS current",
+      "unit": "mA magnitude then /1000 for A",
+      "source_field": "vbus_current_raw_i16"
+    },
+    {
+      "id": "CC1_V",
+      "name": "CC1 voltage",
+      "unit": "mV",
+      "source_field": "cc1_adc_10bit"
+    },
+    {
+      "id": "CC1_I",
+      "name": "CC1 current",
+      "unit": "mA magnitude",
+      "source_field": "cc1_current_raw_i16"
+    },
+    {
+      "id": "CC2P_V",
+      "name": "CC2 plug-side voltage",
+      "unit": "mV",
+      "source_field": "cc2_plug_adc_10bit"
+    },
+    {
+      "id": "CC2R_V",
+      "name": "CC2 receptacle-side voltage",
+      "unit": "mV",
+      "source_field": "cc2_recep_adc_10bit"
+    },
+    {
+      "id": "CC2_I",
+      "name": "CC2 current",
+      "unit": "mA magnitude",
+      "source_field": "cc2_current_raw_i16"
+    }
+  ],
+  "confidence": "confirmed_official_implementation"
+}

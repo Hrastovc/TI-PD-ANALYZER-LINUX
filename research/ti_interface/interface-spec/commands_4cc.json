@@ -1,0 +1,105 @@
+{
+  "mechanism": "write_4cc_command: optionally wait for CMD1 idle/!CMD; write DATA1; write 4-byte command to CMD1",
+  "status_codes": {
+    "0": "SUCCESS",
+    "1": "READ_FAIL",
+    "2": "WRITE_FAIL",
+    "3": "CMD_QUEUE_FULL"
+  },
+  "commands": [
+    {
+      "id": "DISC",
+      "hex": "44495343",
+      "data": "1 byte often 0x64 (100)",
+      "purpose": "Commit Titan mode change / disconnect-reconnect style apply",
+      "safety": "mode-changing",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "ABRT",
+      "hex": "41425254",
+      "purpose": "Abort/clear command queue",
+      "safety": "active",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "SRDO",
+      "hex": "5352444f",
+      "data_len": 5,
+      "purpose": "Send Request / manual sink negotiation RDO",
+      "safety": "electrically active on CC",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "XRDO",
+      "hex": "5852444f",
+      "data_len": 5,
+      "purpose": "Exit manual negotiation / clear RDO path",
+      "safety": "electrically active",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "EPRm",
+      "hex": "4550526d",
+      "data_len": 5,
+      "purpose": "EPR mode enter/exit",
+      "safety": "electrically active",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "TFUR",
+      "hex": "54465552",
+      "purpose": "TFU read/query banks",
+      "safety": "firmware maintenance",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "TFUS",
+      "hex": "54465553",
+      "purpose": "TFU start",
+      "safety": "firmware update - disruptive",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "TFUD",
+      "hex": "54465544",
+      "purpose": "TFU data chunk",
+      "safety": "firmware update - disruptive",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "TFUE",
+      "hex": "54465545",
+      "purpose": "TFU execute/end step",
+      "safety": "firmware update - disruptive",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "TFUX",
+      "hex": "54465558",
+      "purpose": "TFU transfer/status",
+      "safety": "firmware update - disruptive",
+      "confidence": "confirmed_official_implementation"
+    },
+    {
+      "id": "SFWi/SFWd/SFWs/SFWu",
+      "purpose": "Secure firmware update path in native wrapper",
+      "safety": "firmware update - disruptive",
+      "confidence": "strongly_inferred"
+    },
+    {
+      "id": "GAID",
+      "purpose": "Referenced in TFU error enums / firmware strings",
+      "safety": "unknown/possibly active",
+      "confidence": "weakly_inferred"
+    },
+    {
+      "id": "GAID",
+      "purpose": "Reset/re-init mentioned in native wrapper (GAID reset success)",
+      "safety": "POTENTIALLY_DISRUPTIVE",
+      "confidence": "STRONGLY_INFERRED"
+    }
+  ],
+  "warning": "Do not execute undocumented or firmware-update commands on live hardware without intent.",
+  "id": "commands_4cc"
+}

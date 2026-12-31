@@ -1,0 +1,17 @@
+{
+  "id": "capture_file_formats",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "extension": ".pda",
+  "mime_note": "raw concatenation of sniffer packets",
+  "first_record": {
+    "type": 19,
+    "total_length": 32,
+    "payload": {
+      "offset16": "DateTime.ToBinary int64",
+      "offset24": "SnifferStartTimeStamp100ns u64"
+    }
+  },
+  "subsequent": "raw on-wire sniffer packets including types 10-18",
+  "host_cli": "Titan_gui.exe <path.pda> opens log",
+  "lossy_vs_raw": "stores original raw Titan packets (plus synthetic type19 header)"
+}

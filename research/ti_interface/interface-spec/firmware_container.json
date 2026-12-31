@@ -1,0 +1,44 @@
+{
+  "id": "firmware_container",
+  "confidence": "STRONGLY_INFERRED",
+  "file": "TIPDAnalyzer_AppFW_FlashImage.bin",
+  "size": 40536,
+  "sha256": "5b36c13e190f5fc63d3498751f6dfde8c790de2c03abe023b64d5fd35381f425",
+  "header_magic_u32le": "0xACE00001",
+  "footer_magic": "DEADC0DE",
+  "footer_tag": "ACE1",
+  "sfw_constants": {
+    "KEYSIZE_SIZE": 4,
+    "SIGNATURE_SIZE": 384,
+    "MAX_HI_PKT_SIZE": 64,
+    "HI_NORMAL_TIMEOUT": 50,
+    "HI_SFWS_TIMEOUT": 600
+  },
+  "update_paths": {
+    "secure_SFW": [
+      "SFWi",
+      "SFWd",
+      "SFWu",
+      "SFWs"
+    ],
+    "topgun_TFU": [
+      "TFUR",
+      "TFUS",
+      "TFUD",
+      "TFUE",
+      "TFUX"
+    ],
+    "wrapper_cli": [
+      "-u secure",
+      "-x unsecure engineering",
+      "-t TFU execute"
+    ]
+  },
+  "cortex_m_vector_at_0": false,
+  "plaintext_extraction": "BLOCKED/uncertain \u2014 high-entropy leading region; no clean vector table found; embedded ASCII TFU/GAID tokens appear mid-image but full ISA image not cleanly recovered without crypto bypass",
+  "do_not": [
+    "flash",
+    "modify",
+    "bypass signature"
+  ]
+}

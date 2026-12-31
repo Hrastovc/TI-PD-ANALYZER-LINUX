@@ -1,0 +1,89 @@
+{
+  "packet_type": 11,
+  "payload_size": 12,
+  "endianness": "little",
+  "IMPORTANT": "NOT six independent u16 fields. First 32 bits pack three 10-bit ADC channels.",
+  "bitfields": [
+    {
+      "bits": "0..9 of u32@0",
+      "name": "VBUS_voltage_adc",
+      "width": 10
+    },
+    {
+      "bits": "10..19 of u32@0",
+      "name": "CC1_voltage_adc",
+      "width": 10
+    },
+    {
+      "bits": "20..29 of u32@0",
+      "name": "CC2_receptacle_voltage_adc",
+      "width": 10
+    },
+    {
+      "bits": "30..31 of u32@0",
+      "name": "unknown_padding",
+      "width": 2,
+      "confidence": "unknown"
+    },
+    {
+      "bits": "0..9 of u16@4",
+      "name": "CC2_plug_voltage_adc",
+      "width": 10
+    },
+    {
+      "bits": "10..15 of u16@4",
+      "name": "unknown",
+      "confidence": "unknown"
+    },
+    {
+      "offset": 6,
+      "type": "i16",
+      "name": "VBUS_current_raw"
+    },
+    {
+      "offset": 8,
+      "type": "i16",
+      "name": "CC1_current_raw"
+    },
+    {
+      "offset": 10,
+      "type": "i16",
+      "name": "CC2_current_raw"
+    }
+  ],
+  "constants": {
+    "ADC_STEP_SIZE": 1.0,
+    "R_SERIES": 77,
+    "R_PARALLEL": 45,
+    "COMPENSATION_MULTIPLIER": 1.311,
+    "COMPENSATION_OFFSET_mV": 700.0
+  },
+  "formulas": {
+    "VBUS_mV": "round(max(0, (adc*1.0*25.0*(77+45)/45)*1.311 - 700))",
+    "CC1_mV": "round(adc * 5.0)",
+    "CC2_receptacle_mV": "round(adc * 5.0)",
+    "CC2_plug_mV": "round(adc * 25.0)",
+    "VBUS_mA": "round(abs(i16) / 3.0)  # GUI displays magnitude only",
+    "CC1_mA": "round(abs(i16) / 6.0)",
+    "CC2_mA": "round(abs(i16) / 6.0)"
+  },
+  "display_units": "GUI charts divide mV/mA results by 1000 for V and A",
+  "polarity": "Signed raw currents exist; official GUI uses absolute value for plotted magnitude. Sign meaning (direction) not labeled in GUI.",
+  "invalid_values": "No explicit 0xFFFF invalid sentinel in VitalMeasDecoder; negative VBUS after compensation clamped to 0.",
+  "unusual_samples_20848_53632": "If a capture tool mis-parses packed bits as independent u16s, values like 20848/53632 can appear. Under official bitfield decode, only low 10 bits of each ADC field are used.",
+  "rejected_hypotheses": [
+    "raw/1000",
+    "raw*2/1000 as complete VBUS conversion"
+  ],
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "evidence": {
+    "binary": "Titan_gui.dll",
+    "sha256": "afbcdab57fcc815d93518a9119ce0267e2c697fed18de9b49001deb5025a6ab3",
+    "type": "Titan_gui.VitalMeasDecoder",
+    "installer": "tipdanalyzer_installer_0.9.0.0.exe",
+    "installer_sha256": "1b42e0e932e911d4405fae37b45f5b9c2f93be0b9723e01087f1779f36109595"
+  },
+  "id": "measurement_format",
+  "post_decoder_gui": "Only divides mV/mA by 1000 for chart series; no further compensation",
+  "rounding": "Math.Round(double) default"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "hardware_capabilities",
+  "confidence": "CONFIRMED_PUBLIC_DOCUMENTATION",
+  "public_ug": "SLVUD76A",
+  "gui_channels_named": [
+    "V_VBUS",
+    "I_VBUS",
+    "V_CC1",
+    "V_CC2_Plug",
+    "V_CC2_Recep",
+    "I_CC1",
+    "I_CC2"
+  ],
+  "passive_sniffer_default": true,
+  "hidden_gui_features": {
+    "unlock_file": "%USERPROFILE%\\titanpass.txt or search box",
+    "codes": [
+      "enablesimplesink",
+      "enabletfuupdate",
+      "enabletifeatures"
+    ],
+    "still_hidden_after_unlock_in_this_build": [
+      "titanHIAccess",
+      "changeTitanMode"
+    ]
+  }
+}

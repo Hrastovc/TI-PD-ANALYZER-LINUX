@@ -1,0 +1,10 @@
+{
+  "id": "packet_payloads",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "by_type": {
+    "11": "measurement_format.json",
+    "12_16": "hw_status[4]+pd_header[2]+payload+crc[4]",
+    "17": "typec_events.json",
+    "19": "datetime_i64 + start_ts_u64"
+  }
+}

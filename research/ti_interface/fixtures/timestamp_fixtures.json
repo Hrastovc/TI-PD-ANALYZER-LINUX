@@ -1,0 +1,15 @@
+{
+  "packet_headers": [
+    {
+      "header_hex": "deadcafe64001e000a0000001c000b00",
+      "expect_ts_100ns": 500083,
+      "expect_duration_us": 10.0
+    }
+  ],
+  "start_responses": [
+    {
+      "hex": "0a0000006400",
+      "expect_ts_100ns": 500083
+    }
+  ]
+}

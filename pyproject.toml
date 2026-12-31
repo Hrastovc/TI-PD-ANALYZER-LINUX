@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tipd"
+dynamic = ["version"]
+description = "USB-C and USB Power Delivery analyzer for the TI-PD-ANALYZER on Linux"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+keywords = ["usb-c", "usb-pd", "power-delivery", "displayport", "analyzer", "sniffer"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Hrastovc/TI-PD-ANALYZER-LINUX"
+
+[project.scripts]
+tipd = "tipd.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff"]
+
+[tool.setuptools.dynamic]
+version = { attr = "tipd.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"tipd.web" = ["*.html", "*.js", "*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+extend-exclude = ["research"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905", "E501"]

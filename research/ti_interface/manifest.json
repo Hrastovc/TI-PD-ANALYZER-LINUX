@@ -1,0 +1,22 @@
+{
+  "name": "ti-titan-interface-spec",
+  "version": "2026-12-10-r2",
+  "generated_utc": "2026-12-10T22:06:10.840218Z",
+  "installer_sha256": "1b42e0e932e911d4405fae37b45f5b9c2f93be0b9723e01087f1779f36109595",
+  "titan_gui_dll_sha256": "afbcdab57fcc815d93518a9119ce0267e2c697fed18de9b49001deb5025a6ab3",
+  "titan_wrapper_dll_sha256": "57d300cc48310a911adcd4b2bfd1f9465fe69a38fbf4f5a4aee8cad1e736a0da",
+  "firmware_image_sha256": "5b36c13e190f5fc63d3498751f6dfde8c790de2c03abe023b64d5fd35381f425",
+  "live_firmware_observed": "00.00.07.12",
+  "confidence_enum": [
+    "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+    "CONFIRMED_FIRMWARE_IMPLEMENTATION",
+    "CONFIRMED_INDEPENDENT_HARDWARE_CAPTURE",
+    "CONFIRMED_PUBLIC_DOCUMENTATION",
+    "STRONGLY_INFERRED",
+    "WEAKLY_INFERRED",
+    "UNKNOWN",
+    "CONTRADICTORY_EVIDENCE",
+    "BLOCKED"
+  ],
+  "migration_from_r1": "Renamed titan_*.json to unprefixed names; expanded schema; added capture/pda/firmware/error specs; kept measurement formulas stable."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "capture_buffer",
+  "confidence": "CONFIRMED_OFFICIAL_IMPLEMENTATION",
+  "host_producer": {
+    "threading": "BackgroundWorker busy-loop, no Sleep",
+    "poll": "usbep_xfer IN 0xFB wValue=1 wLength=16 then optional remainder",
+    "empty": "return <=0 continues loop (not fatal)",
+    "print_debug": "no-op in release build"
+  },
+  "host_consumer": {
+    "queue": "Queue<byte[]>",
+    "sync": "AutoResetEvent",
+    "ui_invoke": true
+  },
+  "measurement_ui_timer_ms": 300,
+  "device_buffer_capacity_bytes": {
+    "status": "UNKNOWN"
+  },
+  "device_buffer_capacity_records": {
+    "status": "UNKNOWN"
+  },
+  "overflow_indication": {
+    "status": "UNKNOWN",
+    "searched": [
+      "managed sniffer path",
+      "packet types 10-20",
+      "strings"
+    ],
+    "result": "no explicit lost/overflow counter in official GUI sniffer path"
+  },
+  "loss_taxonomy": {
+    "firmware_overrun": "UNKNOWN/not exposed",
+    "usb_transport_fail": "num<0 triggers titanUsbFailureHandler / stop",
+    "host_queue": "unbounded Queue; UI may lag but packets retained until process memory pressure",
+    "parser_drop": "bad magic / short remainder / short header discarded with debug codes 1-4",
+    "display_skip": "chart refresh 300ms; hides GoodCRC/Ping/EPRKeepAlive optionally"
+  },
+  "theoretical_ls_usb_note": "Low-speed EP0 control transfers ~8B data payload per DATA0/1 stage; a 28B vital packet requires multiple control transactions (16+12). Busy polling maximizes drain rate but USB LS bandwidth remains the hard ceiling. ~57 Hz vitals alone does not prove PD capture completeness under burst traffic.",
+  "0xFB_semantics": {
+    "returns": "up to requested length of next queued capture bytes",
+    "consumes": true,
+    "peek": false,
+    "batching": "GUI always frames one sniffer record (header size field), not arbitrary multi-record chunks in one logical packet assemble",
+    "partial": "supported by design via two-stage read; mismatched remainder discarded"
+  }
+}

@@ -1,0 +1,24 @@
+# TI's proprietary installer and anything extracted from it must never be published
+*.exe
+*.msi
+*.dll
+*_FlashImage.bin
+
+# superseded / duplicate copies of the interface research (research/ti_interface is canonical)
+research/ti_interface-r1-*/
+research/ti_interface-r2/
+research/*.sha256
+research/*.tar.gz
+
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+
+# local captures (tests/data is tracked explicitly)
+/captures/
+/*.pda
